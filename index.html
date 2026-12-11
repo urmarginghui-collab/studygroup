@@ -280,7 +280,7 @@ body.show-ui .ctrls{opacity:1;pointer-events:auto}
 </div>
 
 <div class="ctrls" id="ctrls">
-  <button class="ic" id="musicBtn" type="button" aria-pressed="true" hidden>Music On</button>
+  <button class="ic" id="musicBtn" type="button" aria-pressed="true">Music On</button>
   <button class="ic" id="setBtn" type="button" aria-expanded="false">Settings</button>
   <button class="ic" id="resetBtn" type="button">Reset</button>
   <button class="ic" id="fsBtn" type="button">Full Screen</button>
@@ -329,7 +329,7 @@ body.show-ui .ctrls{opacity:1;pointer-events:auto}
   let drawn = store.get("drawn", []).filter(o => ORDER.includes(o));
   let chorus = +store.get("chorus", DEF_START) || DEF_START;
   let chorusEnd = +store.get("chorusEnd", DEF_END) || DEF_END;
-  let musicOn = true, fxOn = store.get("fx", true), vol = store.get("vol", 0.9);
+  let musicOn = store.get("music", true), fxOn = store.get("fx", true), vol = store.get("vol", 0.9);
   let state = "gate", busy = false;
 
   const $ = id => document.getElementById(id);
